@@ -67,14 +67,9 @@ void noConsultaCatalogoCuandoIdEsNulo() {
     verify(materialService, never()).buscarPorId(null);
 }
 
-
 @Test
 void debeCalcularMultaPorDevolucionTardia() {
-    // Arrange: preparar el servicio y los datos de prueba
-    MaterialService materialService = mock(MaterialService.class);
-    PrestamoService prestamoService =
-            new PrestamoService(materialService);
-
+    // Arrange: definir los días de retraso y la multa esperada
     int diasRetraso = 3;
     long multaEsperada = 3000L;
 
@@ -82,7 +77,7 @@ void debeCalcularMultaPorDevolucionTardia() {
     long multaCalculada =
             prestamoService.calcularMulta(diasRetraso);
 
-    // Assert: comprobar el valor esperado
+    // Assert: verificar el resultado esperado
     assertEquals(multaEsperada, multaCalculada);
 }
 
