@@ -80,5 +80,28 @@ void debeCalcularMultaPorDevolucionTardia() {
     // Assert: verificar el resultado esperado
     assertEquals(multaEsperada, multaCalculada);
 }
+@Test
+void debeRetornarMultaCeroSinRetraso() {
+    // Arrange
+    int diasRetraso = 0;
+
+    // Act
+    long resultado = prestamoService.calcularMulta(diasRetraso);
+
+    // Assert
+    assertEquals(0L, resultado);
+}
+
+@Test
+void debeRetornarMultaCeroConRetrasoNegativo() {
+    // Arrange
+    int diasRetraso = -3;
+
+    // Act
+    long resultado = prestamoService.calcularMulta(diasRetraso);
+
+    // Assert
+    assertEquals(0L, resultado);
+}
 
 }
