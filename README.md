@@ -13,6 +13,8 @@ Durante la Unidad 2 se desarrollaron actividades de planificación, diseño de c
 
 En la Unidad 3 se amplió la suite de pruebas automatizadas, incorporando pruebas de API REST con MockMvc, validaciones de contrato mediante Postman, análisis de cobertura con JaCoCo e integración continua mediante GitHub Actions.
 
+Como actividad complementaria de la Unidad 3, se ejecutó la colección Postman mediante Newman desde la línea de comandos, obteniendo resultados consistentes con Postman Runner y generando un reporte estructurado en formato JSON.
+
 **Advertencia académica:** este proyecto corresponde a una implementación de referencia, debido a que no se contó con el código original del Módulo 2. No debe considerarse la implementación original del sistema BiblioUni ni una aplicación lista para producción.
 
 ## 2. Objetivos
@@ -40,6 +42,9 @@ En la Unidad 3 se amplió la suite de pruebas automatizadas, incorporando prueba
 | MockMvc | Pruebas de controladores REST |
 | Jakarta Bean Validation | Validación de datos de entrada |
 | Postman | Pruebas funcionales y de contrato |
+| Newman 6.2.3 | Ejecución automatizada de colecciones Postman y generación de reportes JSON |
+| Node.js 26.14.0 | Entorno de ejecución utilizado para Newman |
+| npm 11.21.3 | Instalación y gestión de paquetes de Node.js |
 | JaCoCo | Medición de cobertura de código |
 | Swagger / OpenAPI | Documentación de la API |
 | GitHub Actions | Integración continua |
@@ -63,6 +68,8 @@ Para ejecutar el proyecto localmente se requiere:
 - Apache Maven.
 - Git.
 - Postman para ejecutar las pruebas funcionales de API.
+- Node.js y npm para la ejecución complementaria de pruebas mediante Newman.
+- Newman 6.2.3 para ejecutar la colección desde la línea de comandos y generar reportes JSON.
 - Un navegador web para consultar Swagger y los informes de cobertura.
 
 Verificar las versiones instaladas:
@@ -71,7 +78,11 @@ Verificar las versiones instaladas:
 java -version
 mvn -version
 git --version
+node --version
+npm --version
+newman --version
 ```
+**Nota para Windows:** si PowerShell restringe la ejecución de scripts, pueden utilizarse los comandos `npm.cmd --version` y `newman.cmd --version`.
 
 ## 6. Instalación y ejecución del proyecto
 
@@ -148,8 +159,15 @@ Los casos de prueba diseñados y las pruebas automatizadas representan métricas
 | Solicitudes ejecutadas en Postman | 30 |
 | Validaciones exitosas en Postman | 73 |
 | Validaciones fallidas en Postman | 0 |
+| Solicitudes ejecutadas mediante Newman | 30 |
+| Validaciones exitosas mediante Newman | 73 |
+| Validaciones fallidas mediante Newman | 0 |
+| Tasa de éxito de Newman | 100 % |
+| Reporte de ejecución Newman | JSON generado y validado |
 | Resultado de Maven | BUILD SUCCESS |
 | Integración continua | Success |
+
+Las ejecuciones de Postman Runner y Newman corresponden a la misma colección de pruebas ejecutada en momentos diferentes. Por tanto, sus resultados no representan casos de prueba independientes adicionales.
 
 Los resultados corresponden al alcance funcional implementado y evaluado en esta versión académica del proyecto.
 
@@ -183,7 +201,7 @@ La cobertura representa el código ejercitado por las pruebas y no implica la au
 
 ![Cobertura final de JaCoCo](docs/pruebas/evidencia_jacoco_cobertura_final.png)
 
-## 10. Pruebas funcionales y de contrato con Postman
+## 10. Pruebas funcionales y de contrato con Postman y Newman
 
 La colección Postman contiene 30 solicitudes organizadas por recursos:
 
@@ -215,6 +233,60 @@ Las pruebas incluyen escenarios exitosos y negativos, validaciones de códigos H
 | Tasa de éxito de las validaciones | 100 % |
 
 ![Resultados de Postman Runner](docs/pruebas/evidencia_u3_29_postman_resultados_exitosos.png)
+
+### Ejecución automatizada mediante Newman
+
+Newman permite ejecutar la colección Postman desde la línea de comandos y conservar los resultados en un reporte estructurado.
+
+Para instalar Newman:
+
+```bash
+npm install -g newman
+```
+
+En Windows PowerShell, si existen restricciones de ejecución de scripts, utilizar:
+
+```powershell
+npm.cmd install -g newman
+```
+
+Iniciar la aplicación en una terminal:
+
+```bash
+mvn spring-boot:run
+```
+
+Desde una segunda terminal, ubicada en la carpeta raíz del proyecto, ejecutar:
+
+```bash
+newman run "docs/pruebas/BiblioUni.postman_collection.json" -r cli,json --reporter-json-export "docs/pruebas/reporte_postman_newman.json"
+```
+
+En Windows PowerShell puede utilizarse:
+
+```powershell
+newman.cmd run "docs/pruebas/BiblioUni.postman_collection.json" -r cli,json --reporter-json-export "docs/pruebas/reporte_postman_newman.json"
+```
+
+### Resultados de Newman
+
+| Indicador | Resultado |
+|---|---:|
+| Solicitudes ejecutadas | 30 |
+| Validaciones exitosas | 73 |
+| Validaciones fallidas | 0 |
+| Validaciones omitidas | 0 |
+| Iteraciones | 1 |
+| Tasa de éxito | 100 % |
+| Reporte JSON | Generado y validado |
+
+![Resultados de ejecución Newman](docs/pruebas/evidencia_u3_newman_resultados.png)
+
+[Consultar reporte JSON de ejecución Newman](docs/pruebas/reporte_postman_newman.json)
+
+El reporte fue sometido a una revisión preventiva de información sensible. No se identificaron credenciales ni datos personales o confidenciales en los elementos revisados.
+
+La ejecución de Newman se realizó en el entorno local. Su incorporación al workflow de GitHub Actions constituye una oportunidad de mejora futura.
 
 ## 11. Integración continua con GitHub Actions
 
@@ -251,6 +323,9 @@ Los artefactos generados incluyen:
 - [Análisis de calidad ISO/IEC 25010](docs/pruebas/calidad_iso25010.md)
 - [Mapa conceptual](docs/pruebas/mapa_conceptual.png)
 - [Evidencias de los ciclos TDD](docs/pruebas/evidencias_tdd.md)
+- [Resultados de ejecución Newman](docs/pruebas/evidencia_u3_newman_resultados.png)
+- [Reporte JSON de ejecución Newman](docs/pruebas/reporte_postman_newman.json)
+- [Evidencia de integración continua exitosa en main](docs/pruebas/evidencia_u3_ci_main_definitiva.png)
 
 ### Unidad 3
 
@@ -259,6 +334,9 @@ Los artefactos generados incluyen:
 - [Evidencia de las 55 pruebas automatizadas](docs/pruebas/evidencia_mvn_test_55_pruebas.png)
 - [Evidencia de cobertura JaCoCo](docs/pruebas/evidencia_jacoco_cobertura_final.png)
 - [Resultados de Postman Runner](docs/pruebas/evidencia_u3_29_postman_resultados_exitosos.png)
+- [Resultados de ejecución Newman](docs/pruebas/evidencia_u3_newman_resultados.png)
+- [Reporte JSON de ejecución Newman](docs/pruebas/reporte_postman_newman.json)
+- [Evidencia de integración continua exitosa en main](docs/pruebas/evidencia_u3_ci_main_definitiva.png)
 - [Carpeta completa de documentación y evidencias](docs/pruebas/)
 - [Historial de integración continua](https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2/actions)
 
@@ -283,7 +361,14 @@ Se completaron las actividades de diseño, implementación, ejecución y documen
 
 La suite automatizada alcanzó 55 pruebas exitosas, sin fallos, errores ni omisiones. La cobertura global de instrucciones fue del 98 %, mientras que la capa de servicios alcanzó el 100 % de cobertura de líneas.
 
-Adicionalmente, se ejecutaron 30 solicitudes mediante Postman, obteniendo 73 validaciones exitosas. La integración continua permitió verificar automáticamente las pruebas y la cobertura, fortaleciendo la reproducibilidad y trazabilidad de los resultados.
+
+Adicionalmente, se ejecutaron 30 solicitudes mediante Postman Runner, obteniendo 73 validaciones exitosas. La ejecución complementaria de la misma colección mediante Newman reprodujo estos resultados, con una tasa de éxito del 100 % y la generación de un reporte estructurado en formato JSON.
+
+La integración continua mediante GitHub Actions permitió verificar automáticamente las pruebas Maven y el cumplimiento del umbral mínimo de cobertura, fortaleciendo la reproducibilidad y trazabilidad de los resultados.
+
+Durante el proceso de aseguramiento de calidad se documentaron cuatro hallazgos técnicos, incluyendo un defecto de configuración del archivo pom.xml, cuya corrección fue verificada mediante el inicio exitoso de la aplicación, la ejecución de Newman y una nueva ejecución satisfactoria de las 55 pruebas automatizadas.
+
+Los resultados obtenidos corresponden al alcance evaluado y no garantizan la ausencia absoluta de defectos. La incorporación de Newman a GitHub Actions y la ampliación de las pruebas de seguridad, rendimiento, concurrencia y mutación constituyen oportunidades de mejora futura.
 
 El proyecto constituye una implementación académica de referencia. Las funcionalidades no implementadas y los requisitos propios de un entorno de producción requieren desarrollo y validación adicionales.
 
