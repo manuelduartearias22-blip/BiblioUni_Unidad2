@@ -1,96 +1,302 @@
-# BiblioUni — Unidad 2: Pruebas de Software
 
-## Descripción del proyecto
+# BiblioUni — Unidades 2 y 3: Pruebas de Software
 
-BiblioUni es un proyecto académico desarrollado para aplicar estrategias, técnicas y herramientas de pruebas de software, como parte de la Unidad 2 de la asignatura Pruebas de Software de Uniempresarial.
+[![BiblioUni CI - Suite de pruebas](https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2/actions/workflows/tests.yml)
 
-**Advertencia académica:** este proyecto corresponde a una implementación de referencia, debido a que no se contó con el código original del Módulo 2. No debe considerarse la implementación original del sistema BiblioUni.
+## 1. Descripción del proyecto
 
-La aplicación utiliza Java 21 y Spring Boot, e incluye un catálogo de materiales en memoria, un servicio de consulta, un controlador REST y una implementación básica del servicio de préstamos. Este último permite validar la disponibilidad de un material antes de autorizar su préstamo, así como controlar identificadores nulos. Las funcionalidades de devoluciones, multas, persistencia y recomendaciones permanecen pendientes de implementación.
+BiblioUni es un proyecto académico desarrollado para aplicar estrategias, técnicas y herramientas de aseguramiento de calidad y pruebas de software, como parte de las Unidades 2 y 3 de la asignatura Pruebas de Software de Uniempresarial.
 
-## Objetivos
+El proyecto utiliza Java 21, Spring Boot y Maven, e incorpora funcionalidades relacionadas con la gestión de materiales bibliográficos, solicitudes de préstamos y consulta de multas.
 
-- Diseñar y documentar casos de prueba utilizando técnicas de partición de equivalencia, análisis de valores límite y transición de estados.
-- Aplicar pruebas automatizadas con JUnit 5 y Mockito.
-- Desarrollar y documentar ciclos TDD mediante las fases RED, GREEN y REFACTOR.
-- Registrar resultados y evidencias de ejecución.
-- Organizar el proyecto y sus documentos mediante Git y GitHub.
+Durante la Unidad 2 se desarrollaron actividades de planificación, diseño de casos de prueba, pruebas unitarias y desarrollo dirigido por pruebas (TDD).
 
-## Contenido del repositorio
+En la Unidad 3 se amplió la suite de pruebas automatizadas, incorporando pruebas de API REST con MockMvc, validaciones de contrato mediante Postman, análisis de cobertura con JaCoCo e integración continua mediante GitHub Actions.
 
-### Documentación
+**Advertencia académica:** este proyecto corresponde a una implementación de referencia, debido a que no se contó con el código original del Módulo 2. No debe considerarse la implementación original del sistema BiblioUni ni una aplicación lista para producción.
 
-Los archivos se encuentran en `docs/pruebas/`:
+## 2. Objetivos
 
-- `estrategia.md`: estrategia y alcance de las pruebas.
-- `plan_de_pruebas.md`: planificación de las actividades de prueba.
-- `casos_de_prueba.md`: diseño de 15 casos de prueba.
-- `escenarios.md`: escenarios funcionales propuestos.
-- `calidad_iso25010.md`: análisis de calidad según ISO/IEC 25010.
-- `mapa_conceptual.png`: mapa conceptual.
-- `evidencias_tdd.md`: documentación de dos ciclos TDD RED–GREEN–REFACTOR.
-- Archivos `.png`: capturas de evidencia de las ejecuciones y los ciclos TDD.
+- Diseñar y documentar casos de prueba mediante técnicas de partición de equivalencia, análisis de valores límite y transición de estados.
+- Implementar pruebas automatizadas utilizando JUnit 5 y Mockito.
+- Aplicar la metodología TDD mediante las fases RED, GREEN y REFACTOR.
+- Implementar pruebas de API REST mediante MockMvc.
+- Validar códigos de estado HTTP, estructuras JSON y contratos de respuesta.
+- Implementar una colección de pruebas funcionales mediante Postman.
+- Medir la cobertura de código utilizando JaCoCo.
+- Automatizar la ejecución de pruebas mediante GitHub Actions.
+- Documentar los hallazgos, resultados y evidencias del proceso de aseguramiento de calidad.
+- Garantizar la trazabilidad del desarrollo mediante Git y GitHub.
 
-### Código fuente
+## 3. Tecnologías y herramientas utilizadas
 
-- `src/main/java/com/bibliouni/`: aplicación Spring Boot, modelo, servicio y controlador.
-- `src/test/java/com/bibliouni/`: pruebas automatizadas de servicio y controlador.
-- `PrestamoService.java` y `PrestamoServiceTest.java`: implementación básica del servicio de préstamos y sus pruebas automatizadas con JUnit 5 y Mockito.
-- `pom.xml`: configuración de Maven y dependencias.
+| Herramienta | Propósito |
+|---|---|
+| Java 21 | Lenguaje de programación |
+| Spring Boot | Desarrollo de la aplicación y API REST |
+| Maven | Gestión de dependencias y construcción |
+| JUnit 5 | Ejecución de pruebas automatizadas |
+| Mockito | Simulación de dependencias |
+| MockMvc | Pruebas de controladores REST |
+| Jakarta Bean Validation | Validación de datos de entrada |
+| Postman | Pruebas funcionales y de contrato |
+| JaCoCo | Medición de cobertura de código |
+| Swagger / OpenAPI | Documentación de la API |
+| GitHub Actions | Integración continua |
+| Git y GitHub | Control de versiones y trazabilidad |
+| Visual Studio Code | Entorno de desarrollo |
 
-## Herramientas utilizadas
+## 4. Estructura del repositorio
 
-- Java 21.
-- Spring Boot.
-- Maven.
-- JUnit 5.
-- Mockito.
-- Visual Studio Code.
-- Git y GitHub.
+- `.github/workflows/`: configuración de integración continua.
+- `src/main/java/com/bibliouni/`: código fuente de la aplicación.
+- `src/test/java/com/bibliouni/`: suite de pruebas automatizadas.
+- `docs/pruebas/`: documentación, informes, colección Postman y evidencias.
+- `pom.xml`: configuración de Maven, dependencias y cobertura.
+- `README.md`: documentación general del proyecto.
 
-## Ejecución de las pruebas
+## 5. Requisitos previos
 
-Desde la carpeta principal del proyecto, ejecutar:
+Para ejecutar el proyecto localmente se requiere:
 
-```powershell
+- Java Development Kit (JDK) 21.
+- Apache Maven.
+- Git.
+- Postman para ejecutar las pruebas funcionales de API.
+- Un navegador web para consultar Swagger y los informes de cobertura.
+
+Verificar las versiones instaladas:
+
+```bash
+java -version
+mvn -version
+git --version
+```
+
+## 6. Instalación y ejecución del proyecto
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2.git
+```
+
+Ingresar a la carpeta del proyecto:
+
+```bash
+cd BiblioUni_Unidad2
+```
+
+Ejecutar la aplicación:
+
+```bash
+mvn spring-boot:run
+```
+
+La aplicación estará disponible en:
+
+- Servidor local: http://localhost:8080
+- Swagger UI: http://localhost:8080/swagger-ui/index.html
+- Documentación OpenAPI: http://localhost:8080/v3/api-docs
+
+## 7. Ejecución de las pruebas automatizadas
+
+Para ejecutar la suite de pruebas:
+
+```bash
 mvn test
 ```
 
-Es necesario contar con Java 21 y Maven instalado y configurado.
+Para ejecutar el proceso completo de construcción, pruebas y verificación de cobertura:
 
-## Resultados obtenidos
+```bash
+mvn clean verify
+```
 
-La ejecución final de la suite automatizada registró:
+La suite incluye pruebas unitarias de servicios y pruebas de controladores REST, contemplando escenarios positivos, negativos, validaciones de entrada y operaciones HTTP.
+
+## 8. Resultados consolidados
+
+### 8.1. Resultados de la Unidad 2
 
 | Indicador | Resultado |
-|---|---|
+|---|---:|
+| Casos de prueba diseñados | 15 |
 | Pruebas automatizadas ejecutadas | 15 |
 | Pruebas fallidas | 0 |
 | Errores | 0 |
 | Pruebas omitidas | 0 |
-| Resultado de Maven | BUILD SUCCESS |
-| Casos de prueba diseñados | 15 |
 | Ciclos TDD documentados | 2 |
+| Resultado de Maven | BUILD SUCCESS |
 
-**Aclaración:** las 15 pruebas automatizadas no equivalen a la ejecución de los 15 casos de prueba documentados. Los casos correspondientes a funcionalidades no implementadas permanecen pendientes.
+Los casos de prueba diseñados y las pruebas automatizadas representan métricas diferentes. Los casos asociados con funcionalidades no implementadas requieren desarrollo y validación posterior.
 
-## Evidencias
+### 8.2. Resultados de la Unidad 3
 
-Las capturas de las ejecuciones y de los ciclos TDD están disponibles en `docs/pruebas/`.
+| Indicador | Resultado |
+|---|---:|
+| Pruebas automatizadas ejecutadas | 55 |
+| Pruebas exitosas | 55 |
+| Pruebas fallidas | 0 |
+| Errores | 0 |
+| Pruebas omitidas | 0 |
+| Tasa de éxito | 100 % |
+| Cobertura global de instrucciones | 98 % |
+| Cobertura global de ramas | 100 % |
+| Cobertura de líneas en servicios | 100 % |
+| Cobertura mínima exigida en servicios | 60 % |
+| Solicitudes ejecutadas en Postman | 30 |
+| Validaciones exitosas en Postman | 73 |
+| Validaciones fallidas en Postman | 0 |
+| Resultado de Maven | BUILD SUCCESS |
+| Integración continua | Success |
 
-La documentación detallada se encuentra en:
+Los resultados corresponden al alcance funcional implementado y evaluado en esta versión académica del proyecto.
 
-- `docs/pruebas/casos_de_prueba.md`
-- `docs/pruebas/evidencias_tdd.md`
+## 9. Cobertura de código con JaCoCo
 
-## Estado del proyecto
+La cobertura se genera automáticamente mediante:
 
-Se completó la documentación de los 15 casos de prueba y la ejecución de 15 pruebas automatizadas, con 0 fallos, 0 errores y resultado BUILD SUCCESS, sobre las funcionalidades disponibles en esta implementación de referencia.
+```bash
+mvn clean verify
+```
 
-Se documentaron dos ciclos TDD con sus respectivas evidencias. Las funcionalidades futuras requieren desarrollo y validación antes de ejecutar sus casos de prueba.
+El informe HTML se encuentra en:
 
-## Repositorio
+`target/site/jacoco/index.html`
 
-Proyecto publicado en GitHub:
+### Cobertura por paquete
+
+| Paquete | Instrucciones | Ramas |
+|---|---:|---:|
+| com.bibliouni | 37 % | No aplica |
+| com.bibliouni.controlador | 100 % | 100 % |
+| com.bibliouni.servicio | 100 % | 100 % |
+| com.bibliouni.modelo | 100 % | No aplica |
+| **Cobertura global** | **98 %** | **100 %** |
+
+La capa de servicios alcanzó el 100 % de cobertura de líneas, superando en 40 puntos porcentuales el umbral mínimo del 60 % establecido para la actividad.
+
+La cobertura representa el código ejercitado por las pruebas y no implica la ausencia absoluta de defectos.
+
+### Evidencia de cobertura
+
+![Cobertura final de JaCoCo](docs/pruebas/evidencia_jacoco_cobertura_final.png)
+
+## 10. Pruebas funcionales y de contrato con Postman
+
+La colección Postman contiene 30 solicitudes organizadas por recursos:
+
+- Materiales.
+- Préstamos.
+- Multas.
+
+Las pruebas incluyen escenarios exitosos y negativos, validaciones de códigos HTTP, estructuras JSON y comprobaciones de contrato según el tipo de respuesta.
+
+### Instrucciones de ejecución
+
+1. Iniciar la aplicación mediante `mvn spring-boot:run`.
+2. Abrir Postman.
+3. Importar la colección disponible en el repositorio.
+4. Verificar que la variable de colección `base_url` tenga el valor `http://localhost:8080`.
+5. Abrir Collection Runner.
+6. Seleccionar las 30 solicitudes.
+7. Ejecutar la colección y revisar los resultados.
+
+[Consultar colección Postman](docs/pruebas/BiblioUni.postman_collection.json)
+
+### Resultados de Postman
+
+| Indicador | Resultado |
+|---|---:|
+| Solicitudes ejecutadas | 30 |
+| Validaciones exitosas | 73 |
+| Validaciones fallidas | 0 |
+| Tasa de éxito de las validaciones | 100 % |
+
+![Resultados de Postman Runner](docs/pruebas/evidencia_u3_29_postman_resultados_exitosos.png)
+
+## 11. Integración continua con GitHub Actions
+
+El repositorio cuenta con un flujo de integración continua configurado en:
+
+[.github/workflows/tests.yml](.github/workflows/tests.yml)
+
+El flujo automatiza las siguientes actividades:
+
+1. Descarga del código fuente.
+2. Configuración de Java 21.
+3. Ejecución de pruebas automatizadas.
+4. Verificación del umbral mínimo de cobertura.
+5. Generación del informe JaCoCo.
+6. Publicación de los resultados como artefactos.
+
+Los artefactos generados incluyen:
+
+- `reporte-jacoco`: informe de cobertura.
+- `resultados-pruebas`: resultados de las pruebas automatizadas.
+
+[Consultar historial de GitHub Actions](https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2/actions)
+
+[Consultar ejecución exitosa en main posterior al Pull Request #7](https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2/actions/runs/47464059196)
+
+## 12. Documentación y evidencias
+
+### Unidad 2
+
+- [Estrategia de pruebas](docs/pruebas/estrategia.md)
+- [Plan de pruebas](docs/pruebas/plan_de_pruebas.md)
+- [Casos de prueba](docs/pruebas/casos_de_prueba.md)
+- [Escenarios funcionales](docs/pruebas/escenarios.md)
+- [Análisis de calidad ISO/IEC 25010](docs/pruebas/calidad_iso25010.md)
+- [Mapa conceptual](docs/pruebas/mapa_conceptual.png)
+- [Evidencias de los ciclos TDD](docs/pruebas/evidencias_tdd.md)
+
+### Unidad 3
+
+- [Informe final de calidad](docs/pruebas/informe_final.md)
+- [Colección Postman](docs/pruebas/BiblioUni.postman_collection.json)
+- [Evidencia de las 55 pruebas automatizadas](docs/pruebas/evidencia_mvn_test_55_pruebas.png)
+- [Evidencia de cobertura JaCoCo](docs/pruebas/evidencia_jacoco_cobertura_final.png)
+- [Resultados de Postman Runner](docs/pruebas/evidencia_u3_29_postman_resultados_exitosos.png)
+- [Carpeta completa de documentación y evidencias](docs/pruebas/)
+- [Historial de integración continua](https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2/actions)
+
+## 13. Control de versiones y trazabilidad
+
+El desarrollo se organizó mediante ramas de trabajo y Pull Requests, conservando el historial de cambios y las verificaciones automatizadas.
+
+Flujo principal de integración:
+
+`feature/suite-pruebas → develop → main`
+
+| Pull Request | Propósito |
+|---|---|
+| [PR #4](https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2/pull/4) | Implementación de la suite de pruebas e informe final de calidad |
+| [PR #5](https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2/pull/5) | Integración de la solución en main |
+| [PR #6](https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2/pull/6) | Incorporación de evidencias finales en develop |
+| [PR #7](https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2/pull/7) | Integración definitiva de evidencias en main |
+
+## 14. Estado del proyecto y conclusiones
+
+Se completaron las actividades de diseño, implementación, ejecución y documentación de pruebas correspondientes al alcance académico desarrollado durante las Unidades 2 y 3.
+
+La suite automatizada alcanzó 55 pruebas exitosas, sin fallos, errores ni omisiones. La cobertura global de instrucciones fue del 98 %, mientras que la capa de servicios alcanzó el 100 % de cobertura de líneas.
+
+Adicionalmente, se ejecutaron 30 solicitudes mediante Postman, obteniendo 73 validaciones exitosas. La integración continua permitió verificar automáticamente las pruebas y la cobertura, fortaleciendo la reproducibilidad y trazabilidad de los resultados.
+
+El proyecto constituye una implementación académica de referencia. Las funcionalidades no implementadas y los requisitos propios de un entorno de producción requieren desarrollo y validación adicionales.
+
+## 15. Repositorio
+
+**Proyecto:** BiblioUni.
+
+**Asignatura:** Pruebas de Software.
+
+**Institución:** Uniempresarial.
+
+**Unidades:** 2 y 3.
+
+**Repositorio GitHub:**
 
 https://github.com/manuelduartearias22-blip/BiblioUni_Unidad2
